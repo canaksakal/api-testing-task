@@ -1,0 +1,37 @@
+import { expect } from "chai";
+import { getToken } from "../../src/services/auth.service.js";
+import { getBooking } from "../../src/services/booking.service.js";
+import {
+  buildBooking,
+  setupBooking,
+  cleanupBookings,
+} from "../../src/helpers/booking.helper.js";
+
+describe("Booking API - get", () => {
+  let authToken;
+  let bookingId;
+  let bookingPayload;
+
+  before(async () => {
+    authToken = await getToken();
+  });
+
+  beforeEach(async () => {
+    bookingPayload = buildBooking();
+    bookingId = await setupBooking(bookingPayload);
+  });
+
+  afterEach(async () => {
+    await cleanupBookings(authToken);
+  });
+
+  it("Should get the booking by id", async () => {
+    const response = await getBooking(bookingId);
+
+    expect(response.status).to.equal(200);
+    expect(response.headers["content-type"]).to.include("application/json");
+    expect(response.data.firstname).to.equal(bookingPayload.firstname);
+    expect(response.data.totalprice).to.equal(bookingPayload.totalprice);
+    // expect(response.data).to.deep.equal(bookingPayload);
+  });
+});
