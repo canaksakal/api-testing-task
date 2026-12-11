@@ -1,21 +1,11 @@
 import { createBooking, deleteBooking } from "../services/booking.service.js";
 
-
-// **HARDCODED DATA: I SHOULD MOVE THEM TO DATA FOLDER**
+import { defaultBooking } from "../data/booking.data.js";
 
 export const buildBooking = (overrides = {}) => ({
-  firstname: "John",
-  lastname: "Doe",
-  totalprice: 150,
-  depositpaid: true,
-  bookingdates: {
-    checkin: "2023-01-01",
-    checkout: "2023-01-05",
-  },
-  additionalneeds: "Breakfast",
+  ...structuredClone(defaultBooking),
   ...overrides,
 });
-
 
 const createdBookingIds = [];
 
