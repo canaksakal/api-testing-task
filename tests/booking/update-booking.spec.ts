@@ -9,8 +9,8 @@ import {
 import { updatedBookingData } from "../../src/data/booking.data.js";
 
 describe("Booking API - update", () => {
-  let authToken;
-  let bookingId;
+  let authToken: string;
+  let bookingId: number;
 
   before(async () => {
     authToken = await getToken();
@@ -43,6 +43,6 @@ describe("Booking API - update", () => {
     expect(response.data.additionalneeds).to.equal(
       updatedPayload.additionalneeds,
     );
-    // expect(response.data).to.deep.equal(updatedPayload);
+    expect(response.data).to.deep.equal(updatedPayload);
   });
 });

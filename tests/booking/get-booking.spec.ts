@@ -6,11 +6,12 @@ import {
   setupBooking,
   cleanupBookings,
 } from "../../src/helpers/booking.helper.js";
+import type { Booking } from "../../src/types/booking.types.js";
 
 describe("Booking API - get", () => {
-  let authToken;
-  let bookingId;
-  let bookingPayload;
+  let authToken: string;
+  let bookingId: number;
+  let bookingPayload: Booking;
 
   before(async () => {
     authToken = await getToken();
@@ -46,8 +47,5 @@ describe("Booking API - get", () => {
   });
 });
 // core layer ap client
-
-
 //data layer
-
 //business layer 

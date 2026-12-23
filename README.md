@@ -10,3 +10,7 @@
 ## Test
 
 1. npm test
+
+## Type check
+
+1. npm run typecheck

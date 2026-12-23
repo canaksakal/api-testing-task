@@ -3,15 +3,21 @@
   "version": "1.0.0",
   "description": "API Testing Practice",
   "scripts": {
-    "test": "mocha \"./tests/**/*.spec.js\" --timeout=30000"
-},
+    "test": "mocha --import=tsx \"./tests/**/*.spec.ts\" --timeout=30000",
+    "typecheck": "tsc"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "devDependencies": {
+    "@types/chai": "^5.2.3",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.20.8",
     "axios": "^1.22.0",
     "chai": "^6.3.0",
-    "mocha": "^12.0.3"
+    "mocha": "^12.0.3",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
   }
 }

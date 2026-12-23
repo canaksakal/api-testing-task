@@ -8,8 +8,8 @@ import {
 import { getBooking } from "../../src/services/booking.service.js";
 
 describe("Booking API - delete", () => {
-  let authToken;
-  let bookingId;
+  let authToken: string;
+  let bookingId: number;
 
   before(async () => {
     authToken = await getToken();

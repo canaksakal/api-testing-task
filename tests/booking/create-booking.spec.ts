@@ -7,7 +7,7 @@ import {
 } from "../../src/helpers/booking.helper.js";
 
 describe("Booking API - create", () => {
-  let authToken;
+  let authToken: string;
 
   before(async () => {
     authToken = await getToken();
@@ -25,6 +25,6 @@ describe("Booking API - create", () => {
     expect(response.status).to.equal(200);
     expect(response.headers["content-type"]).to.include("application/json");
     expect(response.data).to.have.property("bookingid");
-    //expect(response.data.booking).to.deep.equal(payload);
+    expect(response.data.booking).to.deep.equal(payload);
   });
 });

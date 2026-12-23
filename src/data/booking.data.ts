@@ -1,4 +1,6 @@
-export const defaultBooking = {
+import type { Booking } from "../types/booking.types.js";
+
+export const defaultBooking: Booking = {
   firstname: "John",
   lastname: "Doe",
   totalprice: 150,
@@ -10,7 +12,7 @@ export const defaultBooking = {
   additionalneeds: "Breakfast",
 };
 
-export const updatedBookingData = {
+export const updatedBookingData: Partial<Booking> = {
   firstname: "Jane",
   totalprice: 200,
   additionalneeds: "Dinner",
