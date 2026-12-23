@@ -1,4 +1,3 @@
-// src/data/booking.data.js
 export const defaultBooking = {
   firstname: "John",
   lastname: "Doe",

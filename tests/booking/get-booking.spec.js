@@ -31,7 +31,23 @@ describe("Booking API - get", () => {
     expect(response.status).to.equal(200);
     expect(response.headers["content-type"]).to.include("application/json");
     expect(response.data.firstname).to.equal(bookingPayload.firstname);
+    expect(response.data.lastname).to.equal(bookingPayload.lastname);
     expect(response.data.totalprice).to.equal(bookingPayload.totalprice);
-    // expect(response.data).to.deep.equal(bookingPayload);
+    expect(response.data.depositpaid).to.equal(bookingPayload.depositpaid);
+    expect(response.data.bookingdates.checkin).to.equal(
+      bookingPayload.bookingdates.checkin,
+    );
+    expect(response.data.bookingdates.checkout).to.equal(
+      bookingPayload.bookingdates.checkout,
+    );
+    expect(response.data.additionalneeds).to.equal(
+      bookingPayload.additionalneeds,
+    );
   });
 });
+// core layer ap client
+
+
+//data layer
+
+//business layer 

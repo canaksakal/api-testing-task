@@ -30,8 +30,19 @@ describe("Booking API - update", () => {
 
     expect(response.status).to.equal(200);
     expect(response.headers["content-type"]).to.include("application/json");
-    expect(response.data.firstname).to.equal(updatedPayload.firstname); // ✅
-    expect(response.data.totalprice).to.equal(updatedPayload.totalprice); // ✅
+    expect(response.data.firstname).to.equal(updatedPayload.firstname);
+    expect(response.data.lastname).to.equal(updatedPayload.lastname);
+    expect(response.data.totalprice).to.equal(updatedPayload.totalprice);
+    expect(response.data.depositpaid).to.equal(updatedPayload.depositpaid);
+    expect(response.data.bookingdates.checkin).to.equal(
+      updatedPayload.bookingdates.checkin,
+    );
+    expect(response.data.bookingdates.checkout).to.equal(
+      updatedPayload.bookingdates.checkout,
+    );
+    expect(response.data.additionalneeds).to.equal(
+      updatedPayload.additionalneeds,
+    );
     // expect(response.data).to.deep.equal(updatedPayload);
   });
 });
