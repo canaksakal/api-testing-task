@@ -1,6 +1,6 @@
-import type { RequestConfig } from "../types/api.types.js";
+import type { RequestConfig } from "../../Data/types/api.types.js";
 import { api } from "../clients/api.client.js";
-import type { Booking, CreateBookingResponse } from "../types/booking.types.js";
+import type { Booking, CreateBookingResponse } from "../../Data/types/booking.types.js";
 
 const withToken = (token: string): RequestConfig => ({
   headers: { Cookie: `token=${token}` },

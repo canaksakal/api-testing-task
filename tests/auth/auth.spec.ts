@@ -1,5 +1,5 @@
 import { expect } from "chai";
-import { createToken } from "../../src/services/auth.service.js";
+import { createToken } from "../../src/Core/services/auth.service.js";
 
 describe("Auth API", () => {
   it("Should create an auth token with valid credentials", async () => {

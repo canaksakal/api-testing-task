@@ -1,7 +1,7 @@
-import { createBooking, deleteBooking } from "../services/booking.service.js";
+import { createBooking, deleteBooking } from "../../Core/services/booking.service.js";
 
-import { defaultBooking } from "../data/booking.data.js";
-import type { Booking } from "../types/booking.types.js";
+import { defaultBooking } from "../../Data/booking.data.js";
+import type { Booking } from "../../Data/types/booking.types.js";
 
 export const buildBooking = (overrides: Partial<Booking> = {}): Booking => ({
   ...structuredClone(defaultBooking),

@@ -1,10 +1,10 @@
 import { expect } from "chai";
-import { getToken } from "../../src/services/auth.service.js";
+import { getToken } from "../../src/Core/services/auth.service.js";
 import {
   buildBooking,
   createTestBooking,
   cleanupBookings,
-} from "../../src/helpers/booking.helper.js";
+} from "../../src/Business/helpers/booking.helper.js";
 
 describe("Booking API - create", () => {
   let authToken: string;

@@ -1,6 +1,6 @@
 import { api } from "../clients/api.client.js";
 import { config } from "../config/environment.js";
-import type { AuthResponse, Credentials } from "../types/auth.types.js";
+import type { AuthResponse, Credentials } from "../../Data/types/auth.types.js";
 
 const defaultCredentials: Credentials = {
   username: config.username,

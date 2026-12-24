@@ -1,4 +1,4 @@
-import type { Booking } from "../types/booking.types.js";
+import type { Booking } from "./types/booking.types.js";
 
 export const defaultBooking: Booking = {
   firstname: "John",

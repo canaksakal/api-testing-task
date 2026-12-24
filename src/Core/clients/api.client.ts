@@ -4,7 +4,7 @@ import type {
   ApiClientOptions,
   ApiResponse,
   RequestConfig,
-} from "../types/api.types.js";
+} from "../../Data/types/api.types.js";
 
 export class ApiClient {
   readonly #http: AxiosInstance;

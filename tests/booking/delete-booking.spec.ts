@@ -1,11 +1,11 @@
 import { expect } from "chai";
-import { getToken } from "../../src/services/auth.service.js";
-import { deleteBooking } from "../../src/services/booking.service.js";
+import { getToken } from "../../src/Core/services/auth.service.js";
+import { deleteBooking } from "../../src/Core/services/booking.service.js";
 import {
   setupBooking,
   cleanupBookings,
-} from "../../src/helpers/booking.helper.js";
-import { getBooking } from "../../src/services/booking.service.js";
+} from "../../src/Business/helpers/booking.helper.js";
+import { getBooking } from "../../src/Core/services/booking.service.js";
 
 describe("Booking API - delete", () => {
   let authToken: string;

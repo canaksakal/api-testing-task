@@ -1,12 +1,12 @@
 import { expect } from "chai";
-import { getToken } from "../../src/services/auth.service.js";
-import { updateBooking } from "../../src/services/booking.service.js";
+import { getToken } from "../../src/Core/services/auth.service.js";
+import { updateBooking } from "../../src/Core/services/booking.service.js";
 import {
   buildBooking,
   setupBooking,
   cleanupBookings,
-} from "../../src/helpers/booking.helper.js";
-import { updatedBookingData } from "../../src/data/booking.data.js";
+} from "../../src/Business/helpers/booking.helper.js";
+import { updatedBookingData } from "../../src/Data/booking.data.js";
 
 describe("Booking API - update", () => {
   let authToken: string;
