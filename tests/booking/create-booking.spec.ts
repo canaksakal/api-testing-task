@@ -1,20 +1,14 @@
 import { expect } from "chai";
-import { getToken } from "../../src/Core/services/auth.service.js";
 import {
   buildBooking,
   createTestBooking,
   cleanupBookings,
-} from "../../src/Business/helpers/booking.helper.js";
+} from "../../src/Business/services/booking.service.js";
 
 describe("Booking API - create", () => {
-  let authToken: string;
-
-  before(async () => {
-    authToken = await getToken();
-  });
 
   afterEach(async () => {
-    await cleanupBookings(authToken);
+    await cleanupBookings();
   });
 
   it("Should create a booking", async () => {

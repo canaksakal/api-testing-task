@@ -1,21 +1,16 @@
-import axios, { type AxiosInstance } from "axios";
-import { config } from "../config/environment.js";
+
+import { httpClient } from "./http.client.js";
 import type {
-  ApiClientOptions,
   ApiResponse,
+  HttpClient,
   RequestConfig,
 } from "../../Data/types/api.types.js";
 
 export class ApiClient {
-  readonly #http: AxiosInstance;
+  readonly #http: HttpClient;
 
-  constructor({ baseURL, timeout }: ApiClientOptions) {
-    this.#http = axios.create({
-      baseURL,
-      timeout,
-      headers: { Accept: "application/json" },
-      validateStatus: () => true,
-    });
+  constructor(http: HttpClient) {
+    this.#http = http;
   }
 
   get<T>(url: string, requestConfig?: RequestConfig): Promise<ApiResponse<T>> {
@@ -35,7 +30,4 @@ export class ApiClient {
   }
 }
 
-export const api = new ApiClient({
-  baseURL: config.baseUrl,
-  timeout: config.requestTimeout,
-});
+export const api = new ApiClient(httpClient);

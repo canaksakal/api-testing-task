@@ -1,21 +1,16 @@
 import { expect } from "chai";
-import { getToken } from "../../src/Core/services/auth.service.js";
-import { getBooking } from "../../src/Core/services/booking.service.js";
+import { getBooking } from "../../src/Core/api/booking.api.js";
 import {
   buildBooking,
   setupBooking,
   cleanupBookings,
-} from "../../src/Business/helpers/booking.helper.js";
+} from "../../src/Business/services/booking.service.js";
 import type { Booking } from "../../src/Data/types/booking.types.js";
 
 describe("Booking API - get", () => {
-  let authToken: string;
   let bookingId: number;
   let bookingPayload: Booking;
 
-  before(async () => {
-    authToken = await getToken();
-  });
 
   beforeEach(async () => {
     bookingPayload = buildBooking();
@@ -23,7 +18,7 @@ describe("Booking API - get", () => {
   });
 
   afterEach(async () => {
-    await cleanupBookings(authToken);
+    await cleanupBookings();
   });
 
   it("Should get the booking by id", async () => {
@@ -46,6 +41,3 @@ describe("Booking API - get", () => {
     );
   });
 });
-// core layer ap client
-//data layer
-//business layer 

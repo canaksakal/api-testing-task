@@ -1,5 +1,5 @@
-import { createBooking, deleteBooking } from "../../Core/services/booking.service.js";
-
+import { createBooking, deleteBooking } from "../../Core/api/booking.api.js";
+import { getToken } from "../helpers/auth.helper.js";
 import { defaultBooking } from "../../Data/booking.data.js";
 import type { Booking } from "../../Data/types/booking.types.js";
 
@@ -31,9 +31,10 @@ export async function setupBooking(
   return response.data.bookingid;
 }
 
-// Deletes every booking created since the last cleanup. Results are ignored
-// because a booking may already be gone (e.g. after the delete test).
-export async function cleanupBookings(token: string): Promise<void> {
+export async function cleanupBookings(): Promise<void> {
+  if (createdBookingIds.length === 0) return;
+
+  const token = await getToken();
   for (const id of createdBookingIds.splice(0)) {
     await deleteBooking(id, token);
   }
